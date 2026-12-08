@@ -61,7 +61,11 @@ pub use input::Input;
 pub struct HepburnRomanizer {
     // ac: AhoCorasick,
     ac: CharwiseDoubleArrayAhoCorasick<u32>,
+    #[cfg(feature = "cache")]
+    kana: bool,
     kanji: bool,
+    #[cfg(feature = "cache")]
+    word: bool,
 }
 
 #[bon]
@@ -118,7 +122,14 @@ impl HepburnRomanizer {
         }
         .unwrap();
 
-        Self { ac, kanji }
+        Self {
+            ac,
+            #[cfg(feature = "cache")]
+            kana,
+            kanji,
+            #[cfg(feature = "cache")]
+            word,
+        }
     }
 
     /// Romanize the first kana in the string, and return the length of the kana and the romaji.
